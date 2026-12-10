@@ -44,7 +44,18 @@
                                 <div class="orders-ref-product"><img src="{{ asset($orderImage) }}" alt="{{ $item->product_name }}"><span><b>{{ $item->product_name }}</b><small>Ukuran {{ $item->size }} · {{ $item->quantity }} pasang</small></span><strong>Rp {{ number_format($item->subtotal, 0, ',', '.') }}</strong></div>
                             @endforeach
                         </div>
-                        <footer><div><small>Total pesanan</small><b>Rp {{ number_format($order->total, 0, ',', '.') }}</b></div><div class="orders-ref-actions"><a href="{{ route('orders.track', $order) }}" class="orders-track-button">Lacak Pesanan <span>→</span></a><a href="{{ route('orders.payment', $order) }}" class="orders-detail-button">Detail</a></div></footer>
+                        <footer>
+                            <div><small>Total pesanan</small><b>Rp {{ number_format($order->total, 0, ',', '.') }}</b></div>
+                            <div class="orders-ref-actions">
+                                <a href="{{ route('orders.track', $order) }}" class="orders-track-button">Lacak Pesanan <span>&rarr;</span></a>
+                                <a href="{{ route('orders.payment', $order) }}" class="orders-detail-button">Detail</a>
+                                @if (in_array($order->payment_status, ['berhasil', 'bayar_di_tempat'], true) && in_array($order->order_status, ['confirmed', 'craft_qc', 'shipping'], true))
+                                    <form class="orders-complete-form" method="POST" action="{{ route('orders.confirm-received', $order) }}" onsubmit="return window.confirm('Konfirmasi setelah pesanan benar-benar diterima. Tandai pesanan selesai?')">
+                                        @csrf @method('PATCH')<button class="orders-track-button orders-complete-button" type="submit">Konfirmasi Diterima</button>
+                                    </form>
+                                @endif
+                            </div>
+                        </footer>
                         @if (in_array($order->payment_method, ['va', 'qris'], true) && in_array($order->payment_status, ['menunggu_pembayaran', 'gagal', 'kedaluwarsa'], true) && in_array($order->order_status, ['awaiting_payment', 'payment_failed'], true))
                             <div class="order-payment-actions"><a class="store-outline-button" href="{{ route('orders.payment', $order) }}">Lanjutkan pembayaran</a><a class="store-outline-button" href="{{ route('orders.payment-method.edit', $order) }}">Ubah metode</a><form method="POST" action="{{ route('orders.destroy', $order) }}" onsubmit="return confirm('Hapus pesanan {{ $order->order_number }} yang belum dibayar?')">@csrf @method('DELETE')<button class="order-delete-button" type="submit">Hapus</button></form></div>
                         @endif
