@@ -1,0 +1,1 @@
+<footer class="store-footer"><a class="store-brand" href="{{ route('home') }}"><x-brand-logo /></a><span>© {{ date('Y') }} Sepatu Lokal Nusantara. Karya Indonesia, untuk setiap langkah.</span><a href="{{ route('profile.edit') }}">Pengaturan akun <span>↗</span></a></footer>

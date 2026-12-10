@@ -1,0 +1,13 @@
+<x-guest-layout>
+    <a class="back-link" href="{{ route('login') }}"><span>←</span> Kembali ke masuk</a>
+    <div class="reset-icon"><svg viewBox="0 0 48 48" fill="none"><path d="M24 5 39 11v11c0 10-6.5 17-15 21C15.5 39 9 32 9 22V11l15-6Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><rect x="17" y="21" width="14" height="11" rx="2" stroke="currentColor" stroke-width="2"/><path d="M20 21v-3a4 4 0 1 1 8 0v3m-4 4v3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
+    <div class="form-heading"><span class="form-kicker">PENGATURAN AKUN</span><h2>Buat kata sandi baru<span>.</span></h2><p>Pilih kata sandi yang kuat dan mudah kamu ingat.</p></div>
+    <form method="POST" action="{{ route('password.store') }}" class="auth-form">
+        @csrf
+        <input type="hidden" name="token" value="{{ $request->route('token') }}">
+        <div class="field-group"><label for="email">Alamat email</label><div class="input-wrap"><svg viewBox="0 0 20 20" fill="none"><rect x="2.5" y="4" width="15" height="12" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="m3.5 5 6.5 5 6.5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><input id="email" type="email" name="email" value="{{ old('email', $request->email) }}" required autofocus autocomplete="username" placeholder="nama@email.com"></div><x-input-error :messages="$errors->get('email')" class="field-error" /></div>
+        <div class="field-group"><label for="password">Kata sandi baru</label><div class="input-wrap"><svg viewBox="0 0 20 20" fill="none"><rect x="3.5" y="8.5" width="13" height="9" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M6.5 8.5V6a3.5 3.5 0 1 1 7 0v2.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><input id="password" type="password" name="password" required autocomplete="new-password" placeholder="Minimal 8 karakter"></div><x-input-error :messages="$errors->get('password')" class="field-error" /></div>
+        <div class="field-group"><label for="password_confirmation">Konfirmasi kata sandi</label><div class="input-wrap"><svg viewBox="0 0 20 20" fill="none"><rect x="3.5" y="8.5" width="13" height="9" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M6.5 8.5V6a3.5 3.5 0 1 1 7 0v2.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><input id="password_confirmation" type="password" name="password_confirmation" required autocomplete="new-password" placeholder="Ulangi kata sandi"></div><x-input-error :messages="$errors->get('password_confirmation')" class="field-error" /></div>
+        <button type="submit" class="submit-button">Simpan kata sandi <span>→</span></button>
+    </form>
+</x-guest-layout>
